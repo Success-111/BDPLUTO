@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="products" style="margin-top: 40px;">
+  <h3>Contact Us</h3>
+
+  <p style="max-width: 600px; margin: 10px auto 15px; color: #555;">
+    Have questions or want to collaborate? Send us a message or reach us directly via email.
+  </p>
+
+  <!-- ===== Brand Email ===== -->
+  <p style="max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem; font-weight: 500;">
+    📧 Email:  
+    <a href="mailto:brand.de.pluto@gmail.com" style="color:#e63946; font-weight:600;">
+      brand.de.pluto@gmail.com
+    </a>
+  </p>
+
+    <div style="max-width:600px; margin: 0 auto 20px;">
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding:10px; margin-bottom:15px; border-radius:6px; background-color:#d4edda; color:#155724; border:1px solid #c3e6cb;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+  <!-- ===== Contact Form ===== -->
+
+  <form method="post" style="max-width: 600px; margin: auto; text-align: left;">
+    {% csrf_token %}
+    <label>Name</label>
+    {{ form.name }}
+
+    <label>Email</label>
+    {{ form.email }}
+
+    <label>Message</label>
+    {{ form.message }}
+
+    <button type="submit"
+      style="padding:12px 25px; background:#e63946; color:#fff; border:none; border-radius:6px; cursor:pointer;">
+      Send Message
+    </button>
+  </form>
+</section>
+
+{% endblock %}

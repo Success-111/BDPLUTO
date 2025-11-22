@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero">
+  <h2>Luxury Streetwear</h2>
+  <p>Crafted for the bold, designed for the future.</p>
+  <a href="{% url 'shop_page' %}">Shop Now</a>
+</div>
+
+<section class="products">
+  <h3>Featured Products</h3>
+  <div class="product-grid">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246" alt="">
+      <h4>Black Classic Hoodie</h4>
+      <p>₦19,999</p>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="">
+      <h4>Street Cargo Pants</h4>
+      <p>₦24,000</p>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254" alt="">
+      <h4>Red Graphic Tee</h4>
+      <p>₦12,500</p>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <h3>Join Our Community</h3>
+  <form>
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+{% endblock %}
